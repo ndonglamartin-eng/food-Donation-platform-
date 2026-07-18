@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harvest Share — Rescue Food, Feed Neighbors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo" data-nav="home">
+      <span class="logo-mark">🌾</span> Harvest Share
+    </a>
+    <nav class="main-nav">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#browse" data-nav="browse">Browse Food</a>
+      <a href="#dashboard" data-nav="dashboard" class="auth-only" hidden>Dashboard</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="user-chip guest-only" id="guestChip">
+        <a href="#login" class="btn btn-ghost" data-nav="login">Log in</a>
+        <a href="#register" class="btn btn-primary" data-nav="register">Join in</a>
+      </span>
+      <span class="user-chip auth-only" id="userChip" hidden>
+        <span class="hello" id="helloUser"></span>
+        <button class="btn btn-ghost" id="logoutBtn">Log out</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- HOME -->
+  <section class="view" id="view-home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Surplus in, hunger out</span>
+          <h1>Good food shouldn't go to waste<br>while neighbors go hungry.</h1>
+          <p class="lede">
+            Harvest Share connects restaurants, grocers, farms and home cooks with
+            shelters, food banks and families nearby — so extra food finds a plate,
+            not a dumpster.
+          </p>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary btn-lg" data-nav="register">Donate Food</a>
+            <a href="#browse" class="btn btn-outline btn-lg" data-nav="browse">Find Food Near You</a>
+          </div>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <div class="stamp">
+            <div class="stamp-ring">
+              <span>FRESH</span><span>· RESCUED · SHARED ·</span>
+            </div>
+            <div class="stamp-center">
+              <strong id="statMeals">0</strong>
+              <small>meals shared</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="wrap stats-grid">
+        <div class="stat-card">
+          <strong id="statTotal">0</strong>
+          <span>Total listings posted</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statActive">0</strong>
+          <span>Available right now</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statCompleted">0</strong>
+          <span>Successful hand-offs</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statDonors">0</strong>
+          <span>Donors on the platform</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div class="wrap">
+        <h2>How the crate moves</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-tag">Pick</span>
+            <h3>List your surplus</h3>
+            <p>Donors post what's extra — cooked meals, produce, bakery, pantry items — with quantity and pickup window.</p>
+          </li>
+          <li>
+            <span class="step-tag">Pack</span>
+            <h3>A recipient claims it</h3>
+            <p>Shelters, food banks and neighbors browse nearby listings and claim what they can use before it expires.</p>
+          </li>
+          <li>
+            <span class="step-tag">Deliver</span>
+            <h3>Pickup & confirm</h3>
+            <p>Recipient collects during the window; the donor marks it complete once handed off.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </section>
+
+  <!-- BROWSE -->
+  <section class="view" id="view-browse" hidden>
+    <div class="wrap">
+      <div class="view-heading">
+        <h1>Browse available food</h1>
+        <p>Everything below is currently up for grabs. Claim what you can put to good use.</p>
+      </div>
+
+      <form class="filter-bar" id="filterForm">
+        <input type="search" id="searchInput" placeholder="Search by name, description or area…" />
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+          <option value="Cooked Meals">Cooked Meals</option>
+          <option value="Produce">Produce</option>
+          <option value="Bakery">Bakery</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Pantry">Pantry</option>
+          <option value="Other">Other</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </form>
+
+      <div class="crate-grid" id="donationGrid">
+        <!-- donation cards injected here -->
+      </div>
+      <p class="empty-state" id="browseEmpty" hidden>No donations match your search yet. Check back soon 🌱</p>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section class="view auth-view" id="view-login" hidden>
+    <div class="wrap auth-wrap">
+      <form class="auth-card" id="loginForm">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Log in to donate or claim food.</p>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required autocomplete="current-password" />
+        </label>
+        <p class="form-error" id="loginError" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        <p class="auth-switch">New here? <a href="#register" data-nav="register">Create an account</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="view auth-view" id="view-register" hidden>
+    <div class="wrap auth-wrap">
+      <form class="auth-card" id="registerForm">
+        <h1>Create your account</h1>
+        <p class="auth-sub">Choose how you'll use Harvest Share.</p>
+
+        <div class="role-toggle">
+          <label class="role-option">
+            <input type="radio" name="role" value="donor" checked />
+            <span><strong>Donor</strong><small>I have food to give</small></span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="recipient" />
+            <span><strong>Recipient</strong><small>I need food for people</small></span>
+          </label>
+        </div>
+
+        <label>Full name / Organization name
+          <input type="text" name="name" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" placeholder="Optional" />
+        </label>
+        <label>Address
+          <input type="text" name="address" placeholder="City / neighborhood" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required minlength="6" autocomplete="new-password" />
+        </label>
+        <p class="form-error" id="registerError" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <p class="auth-switch">Already registered? <a href="#login" data-nav="login">Log in</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD (donor) -->
+  <section class="view" id="view-dashboard-donor" hidden>
+    <div class="wrap">
+      <div class="view-heading">
+        <h1>Donor dashboard</h1>
+        <p>Post surplus food and track what's been claimed.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <form class="panel post-form" id="postForm">
+          <h2>Post a new donation</h2>
+          <label>Title
+            <input type="text" name="title" placeholder="e.g. 20 trays of vegetable lasagna" required />
+          </label>
+          <label>Description
+            <textarea name="description" rows="3" placeholder="What is it, how was it stored, any allergens?" required></textarea>
+          </label>
+          <div class="field-row">
+            <label>Category
+              <select name="category" required>
+                <option value="Cooked Meals">Cooked Meals</option>
+                <option value="Produce">Produce</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Pantry">Pantry</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Quantity
+              <input type="number" name="quantity" min="1" placeholder="e.g. 20" required />
+            </label>
+            <label>Unit
+              <input type="text" name="unit" placeholder="servings, kg, boxes…" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Best before / expiry
+              <input type="date" name="expiryDate" required />
+            </label>
+            <label>Pickup window
+              <input type="text" name="pickupWindow" placeholder="e.g. Today 5–8pm" />
+            </label>
+          </div>
+          <label>Pickup address
+            <input type="text" name="pickupAddress" placeholder="Street, city" required />
+          </label>
+          <label>Image URL <small>(optional)</small>
+            <input type="url" name="imageUrl" placeholder="https://…" />
+          </label>
+          <p class="form-error" id="postError" hidden></p>
+          <p class="form-success" id="postSuccess" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">Post donation</button>
+        </form>
+
+        <div class="panel">
+          <h2>Your listings</h2>
+          <div class="listing-list" id="myDonationsList">
+            <!-- injected -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD (recipient) -->
+  <section class="view" id="view-dashboard-recipient" hidden>
+    <div class="wrap">
+      <div class="view-heading">
+        <h1>Recipient dashboard</h1>
+        <p>Everything you've claimed, in one place.</p>
+      </div>
+      <div class="panel">
+        <h2>Your claimed donations</h2>
+        <div class="listing-list" id="myClaimsList">
+          <!-- injected -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>🌾 Harvest Share — a community food rescue platform.</span>
+    <span class="muted">Built as a demo project. No real food deliveries are dispatched here.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
